@@ -1,4 +1,5 @@
 "use client";
+
 import { Check, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import {
@@ -30,7 +31,8 @@ import {
 import { tv } from "tailwind-variants";
 import { cn } from "@/lib/cn";
 import { getDragOpacity, TRANSITION } from "@/lib/motion";
-import { useIsMobile } from "@/lib/os";
+import { useIsMobile, useOS } from "@/lib/os";
+import { getShortcutKeys, type ShortcutDefinition } from "@/lib/shortcuts";
 
 const TRANSITION_LOCK_MS = () => TRANSITION.duration * 1000 + 50;
 
@@ -303,7 +305,7 @@ const menuItemVariants = tv({
 
 type MenuItemProps = AriaMenuItemProps & {
   icon?: ReactNode;
-  shortcut?: string;
+  shortcut?: ShortcutDefinition;
   hasSubmenu?: boolean;
   destructive?: boolean;
 };
@@ -317,6 +319,10 @@ function Item({
   children,
   ...props
 }: MenuItemProps) {
+  const os = useOS();
+  const shortcutLabel = shortcut
+    ? getShortcutKeys(shortcut, os).join("+")
+    : undefined;
   return (
     <AriaMenuItem
       {...props}
@@ -342,8 +348,8 @@ function Item({
 
           {renderProps.selectionMode !== "none" ? (
             renderProps.isSelected && <Check className="size-4 text-blue" />
-          ) : shortcut ? (
-            <span className="text-xs text-fore-9">{shortcut}</span>
+          ) : shortcutLabel ? (
+            <span className="text-xs text-fore-9">{shortcutLabel}</span>
           ) : hasSubmenu ? (
             <ChevronRight className="size-4 text-fore-9" />
           ) : null}

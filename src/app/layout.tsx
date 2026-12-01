@@ -4,8 +4,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "@/components/designs/scroll.css";
+import "@/components/designs/markdown.css";
 import Client from "@/app/client";
-import { notoSans, notoSerif } from "@/app/fonts";
+import { chironGoRoundTC, nunito, zenMaruGothic } from "@/app/fonts";
 import Server from "@/app/server";
 
 export const metadata: Metadata = {
@@ -32,7 +34,7 @@ export default function RootLayout({
       lang="ja"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${notoSans.variable} ${notoSerif.variable}`}
+      className={`${nunito.variable} ${chironGoRoundTC.variable} ${zenMaruGothic.variable}`}
     >
       <head>
         <Server />

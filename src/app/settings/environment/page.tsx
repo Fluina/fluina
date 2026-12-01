@@ -16,14 +16,8 @@ import {
 export default function EnvironmentPage() {
   const { theme, setTheme } = useTheme();
   const [isMounted, setIsMounted] = useState(false);
-  const {
-    transparency,
-    setTransparency,
-    parallax,
-    setParallax,
-    font,
-    setFont,
-  } = usePreferences();
+  const { transparency, setTransparency, parallax, setParallax } =
+    usePreferences();
   const storedTheme =
     typeof window === "undefined" ? null : localStorage.getItem("theme");
   const selectedTheme = isMounted
@@ -118,34 +112,6 @@ export default function EnvironmentPage() {
               <SelectItem id="system">システム</SelectItem>
               <SelectItem id="on">有効</SelectItem>
               <SelectItem id="off">無効</SelectItem>
-            </SelectListBox>
-          </SelectPopover>
-        </Select>
-      </div>
-
-      <div className="flex items-center justify-between gap-4 p-4">
-        <span className="flex flex-col items-left justify-center gap-1">
-          <span className="text-lg">フォント</span>
-
-          <span className="text-sm text-fore-9">
-            デバイスに紐付き、アプリのフォントを変更する。
-          </span>
-        </span>
-
-        <Select
-          aria-label="フォント"
-          value={font}
-          onChange={(key: Key | null) => {
-            if (key) setFont(key as typeof font);
-          }}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectPopover>
-            <SelectListBox>
-              <SelectItem id="sans-serif">ゴシック</SelectItem>
-              <SelectItem id="serif">明朝</SelectItem>
             </SelectListBox>
           </SelectPopover>
         </Select>

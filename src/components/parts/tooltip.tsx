@@ -7,11 +7,9 @@ import {
   TooltipTrigger,
 } from "react-aria-components";
 import { useIsMobile, useOS } from "@/lib/os";
+import { getShortcutKeys, type ShortcutDefinition } from "@/lib/shortcuts";
 
-export type ShortcutSpec = {
-  mac?: string[];
-  windows: string[];
-};
+export type ShortcutSpec = ShortcutDefinition;
 
 export interface TooltipProps extends Omit<RACTooltipProps, "children"> {
   children: ReactNode;
@@ -33,11 +31,7 @@ export function Tooltip({
 }: TooltipProps) {
   const os = useOS();
   const isMobile = useIsMobile();
-  const resolvedKeys = shortcut
-    ? os === "mac"
-      ? (shortcut.mac ?? shortcut.windows)
-      : shortcut.windows
-    : undefined;
+  const resolvedKeys = shortcut ? getShortcutKeys(shortcut, os) : undefined;
 
   return (
     <TooltipTrigger delay={delay} closeDelay={closeDelay} isDisabled={isMobile}>

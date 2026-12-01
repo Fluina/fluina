@@ -50,23 +50,26 @@ try {
   console.log("🎨 1. Biomeでコードを整形・チェックしています...");
   await $`bunx @biomejs/biome check --write --unsafe .`;
 
-  console.log("📦 2. 変更をGitにステージングしています...");
+  console.log("🔒 2. 環境変数ファイルを強制的に暗号化しています...");
+  await $`bunx dotenvx encrypt`;
+
+  console.log("📦 3. 変更をGitにステージングしています...");
   await $`git add .`;
 
   const status = await $`git status --porcelain`.text();
   if (status.trim() !== "") {
-    console.log("📝 3. 整形結果をコミットしています...");
-    await $`git commit -m "chore: apply biome formatting"`;
+    console.log("📝 4. 整形・暗号化結果をコミットしています...");
+    await $`git commit -m "chore: apply biome formatting and encrypt env"`;
   } else {
     console.log("⏩ 変更がないためコミットをスキップします。");
   }
 
   console.log(
-    `🚀 4. バージョンを更新し、タグを作成しています (${versionType})...`,
+    `🚀 5. バージョンを更新し、タグを作成しています (${versionType})...`,
   );
   await $`npm version ${versionType}`;
 
-  console.log("☁️ 5. リモートリポジトリにプッシュしています...");
+  console.log("☁️ 6. リモートリポジトリにプッシュしています...");
   await $`git push origin HEAD`;
   await $`git push origin --tags`;
 

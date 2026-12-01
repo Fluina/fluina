@@ -1,0 +1,118 @@
+.prose-fluina {
+  --tw-prose-body: var(--fore-1);
+  --tw-prose-headings: var(--fore-1);
+  --tw-prose-lead: var(--fore-1);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--fore-1);
+  --tw-prose-counters: var(--fore-5);
+  --tw-prose-bullets: var(--fore-5);
+  --tw-prose-hr: var(--back-5);
+  --tw-prose-quotes: var(--fore-5);
+  --tw-prose-quote-borders: var(--back-5);
+  --tw-prose-captions: var(--fore-1);
+  --tw-prose-kbd: var(--color-primary);
+  --tw-prose-kbd-shadows: none;
+  --tw-prose-code: var(--color-primary);
+  --tw-prose-pre-code: var(--fore-1);
+  --tw-prose-pre-bg: var(--back-1);
+  --tw-prose-th-borders: var(--back-5);
+  --tw-prose-td-borders: var(--back-5);
+}
+
+.prose :not(pre) > code,
+.prose kbd {
+  background-color: var(--back-2);
+  border-radius: 1rem;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+}
+
+.prose kbd {
+  box-shadow: none;
+  font-family: var(--font-mono);
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose pre {
+  border-radius: 0 0 1rem 1rem;
+}
+
+.syntax-token {
+  color: var(--shiki-light);
+}
+
+[data-code-line-numbers] {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.code-line {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1lh;
+  padding-left: calc(var(--code-line-number-width) + 2.5ch);
+  white-space: pre;
+}
+
+[data-code-line-rendering="deferred"] .code-line {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1lh;
+}
+
+.code-line-break {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 1ch;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: pre;
+  user-select: text;
+}
+
+[data-theme="dark"] .syntax-token {
+  color: var(--shiki-dark);
+}
+
+.code-dialog-backdrop {
+  --code-dialog-backdrop-alpha: 50%;
+  animation: code-dialog-backdrop-in var(--transition-duration) ease-out both;
+  background-color: color-mix(
+    in srgb,
+    var(--color-back-0) var(--code-dialog-backdrop-alpha),
+    transparent
+  );
+  opacity: 0;
+}
+
+.code-dialog-overlay[data-exiting] .code-dialog-backdrop,
+.code-dialog-overlay[data-closing] .code-dialog-backdrop {
+  animation-name: code-dialog-backdrop-out;
+}
+
+.code-dialog-overlay[data-closing] .code-dialog-backdrop {
+  animation-duration: calc(var(--transition-duration) * 0.5);
+}
+
+@keyframes code-dialog-backdrop-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes code-dialog-backdrop-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

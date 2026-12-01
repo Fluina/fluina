@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useCallback, useLayoutEffect, useRef } from "react";
 import {
   type PressEvent,
@@ -7,21 +9,25 @@ import {
 import { tv, type VariantProps } from "tailwind-variants";
 import { Ripple, useRipple } from "@/components/effects/ripple";
 
-const buttonVariants = tv({
+export const buttonVariants = tv({
   base: [
     "overflow-clip relative outline-none cursor-pointer all",
-    "data-hovered:scale-[var(--button-hover-scale)] data-pressed:scale-[var(--button-press-scale)] data-pressed:[&>*:not(:first-child)]:scale-[var(--button-content-press-scale)]",
-    "data-focus-visible:scale-[var(--button-hover-scale)] data-focus-visible:ring-2 data-focus-visible:ring-fore-1",
+    "data-hovered:scale-(--button-hover-scale) data-pressed:scale-(--button-press-scale) data-pressed:[&>*:not(:first-child)]:scale-(--button-content-press-scale)",
+    "data-focus-visible:scale-(--button-hover-scale) data-focus-visible:ring-2 data-focus-visible:ring-fore-1",
   ],
   variants: {
     shape: {
       default: "",
-      circle: "size-10 flex justify-center items-center rounded-full",
+      square: "flex justify-center items-center rounded-full size-10",
+      horizontal: "flex justify-center items-center rounded-4xl w-full h-10",
+      vertical: "flex justify-center items-center rounded-4xl h-full w-10",
     },
     color: {
       default: "",
-      primary: "bg-blue",
-      caution: "bg-yellow",
+      primary: "bg-primary",
+      success: "bg-success",
+      caution: "bg-caution",
+      warning: "bg-warning",
     },
   },
   defaultVariants: {
@@ -51,11 +57,15 @@ export interface ButtonProps
   ) => void;
 }
 
+export const buttonDefaults = {
+  ripple: true,
+} satisfies Pick<ButtonProps, "ripple">;
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       type = "button",
-      ripple = true,
+      ripple = buttonDefaults.ripple,
       shape,
       color,
       onPress,

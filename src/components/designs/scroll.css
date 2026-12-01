@@ -1,0 +1,303 @@
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+@property --scroll-fade-top {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --scroll-fade-top-effective {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --scroll-fade-bottom {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --scroll-fade-left {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --scroll-fade-right {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    :where(*) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :where(*)::-webkit-scrollbar {
+      width: 0.6rem;
+      height: 0.6rem;
+    }
+
+    :where(*)::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    :where(*)::-webkit-scrollbar-track:vertical {
+      margin-block: 0.1rem;
+    }
+
+    :where(*)::-webkit-scrollbar-track:horizontal {
+      margin-inline: 0.1rem;
+    }
+
+    :where(*)::-webkit-scrollbar-thumb {
+      background-color: color-mix(in srgb, var(--color-fore-2) 50%, transparent);
+      background-clip: content-box;
+      border-radius: 1rem;
+    }
+
+    :where(*)::-webkit-scrollbar-thumb:vertical {
+      border-inline: 0.1rem solid transparent;
+    }
+
+    :where(*)::-webkit-scrollbar-thumb:horizontal {
+      border-block: 0.1rem solid transparent;
+    }
+
+    :where(*)::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, var(--color-fore-4) 50%, transparent);
+    }
+
+    :where(*)::-webkit-scrollbar-thumb:active {
+      background-color: color-mix(in srgb, var(--color-fore-3) 50%, transparent);
+    }
+
+    :where(*)::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    :where(*) {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--color-fore-2) 50%, transparent)
+        transparent;
+    }
+  }
+}
+
+:root {
+  --scroll-fade-size: 5rem;
+}
+
+[data-transparency="off"] .scroll-edge-blur {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-scroll-edge-fade] {
+  --scroll-fade-min-alpha: 0;
+  --scroll-fade-top: 0;
+  --scroll-fade-top-effective: var(--scroll-fade-top);
+  --scroll-fade-bottom: 0;
+  --scroll-fade-left: 0;
+  --scroll-fade-right: 0;
+
+  position: relative;
+}
+
+[data-scroll-edge-fade] {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-top-effective) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to top,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-bottom) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-left) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to left,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-right) * var(--scroll-fade-size))
+    );
+  mask-composite: intersect;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-top-effective) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to top,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-bottom) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-left) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to left,
+      rgb(0 0 0 / var(--scroll-fade-min-alpha)) 0,
+      var(--color-back-0)
+        calc(var(--scroll-fade-right) * var(--scroll-fade-size))
+    );
+  -webkit-mask-composite: source-in;
+
+  transition:
+    --scroll-fade-top var(--transition-duration)
+    var(--transition-timing-function),
+    --scroll-fade-bottom var(--transition-duration)
+    var(--transition-timing-function),
+    --scroll-fade-left var(--transition-duration)
+    var(--transition-timing-function),
+    --scroll-fade-right var(--transition-duration)
+    var(--transition-timing-function);
+}
+
+[data-scroll-edge-fade][data-sticky-header-active],
+[data-scroll-edge-fade]:has([data-sticky-active]) {
+  --scroll-fade-top-effective: 0;
+
+  transition-property:
+    --scroll-fade-top-effective, --scroll-fade-bottom, --scroll-fade-left,
+    --scroll-fade-right;
+}
+
+[data-scroll-edge-fade][data-sticky-header-active] + .scroll-edge-blur,
+[data-scroll-edge-fade]:has([data-sticky-active]) + .scroll-edge-blur {
+  --scroll-fade-top-effective: 0;
+}
+
+[data-scroll-fade-cursor="row"],
+[data-scroll-fade-cursor="row"] * {
+  cursor: row-resize;
+}
+
+[data-scroll-fade-cursor="col"],
+[data-scroll-fade-cursor="col"] * {
+  cursor: col-resize;
+}
+
+.scroll-edge-blur {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  --scroll-fade-top-effective: var(--scroll-fade-top);
+  backdrop-filter: blur(var(--blur-xs));
+  -webkit-backdrop-filter: blur(var(--blur-xs));
+  transition: --scroll-fade-top-effective var(--transition-duration)
+    var(--transition-timing-function);
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      var(--color-back-0) 0,
+      transparent
+        calc(var(--scroll-fade-top-effective) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to top,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-bottom) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to right,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-left) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to left,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-right) * var(--scroll-fade-size))
+    );
+  mask-composite: add;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      var(--color-back-0) 0,
+      transparent
+        calc(var(--scroll-fade-top-effective) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to top,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-bottom) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to right,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-left) * var(--scroll-fade-size))
+    ),
+    linear-gradient(
+      to left,
+      var(--color-back-0) 0,
+      transparent calc(var(--scroll-fade-right) * var(--scroll-fade-size))
+    );
+  -webkit-mask-composite: source-over;
+}
+
+.code-content-edge-blur {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.code-dialog-overlay .scroll-edge-blur {
+  opacity: 1;
+}
+
+.scroll-edge-ripple[data-edge="top"] {
+  mask-image: linear-gradient(to bottom, var(--color-fore-0), transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    var(--color-fore-0),
+    transparent
+  );
+}
+
+.scroll-edge-ripple[data-edge="bottom"] {
+  mask-image: linear-gradient(to top, var(--color-fore-0), transparent);
+  -webkit-mask-image: linear-gradient(to top, var(--color-fore-0), transparent);
+}
+
+.scroll-edge-ripple[data-edge="left"] {
+  mask-image: linear-gradient(to right, var(--color-fore-0), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    var(--color-fore-0),
+    transparent
+  );
+}
+
+.scroll-edge-ripple[data-edge="right"] {
+  mask-image: linear-gradient(to left, var(--color-fore-0), transparent);
+  -webkit-mask-image: linear-gradient(to left, var(--color-fore-0), transparent);
+}

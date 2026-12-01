@@ -6,12 +6,10 @@ import { setMotionEnabled } from "@/lib/motion";
 const STORAGE_KEY = "fluina-preferences";
 
 export type EffectPreference = "system" | "on" | "off";
-export type FontPreference = "sans-serif" | "serif";
 
 interface Preferences {
   transparency: EffectPreference;
   parallax: EffectPreference;
-  font: FontPreference;
 }
 
 interface PreferencesContextValue extends Preferences {
@@ -19,18 +17,12 @@ interface PreferencesContextValue extends Preferences {
   parallaxEnabled: boolean;
   setTransparency: (value: EffectPreference) => void;
   setParallax: (value: EffectPreference) => void;
-  setFont: (value: FontPreference) => void;
 }
 
 const defaultPreferences: Preferences = {
   transparency: "system",
   parallax: "system",
-  font: "sans-serif",
 };
-
-function normalizeFontPreference(value: unknown): FontPreference {
-  return value === "serif" ? "serif" : "sans-serif";
-}
 
 function readStoredPreferences(): Preferences {
   if (typeof window === "undefined") {
@@ -49,7 +41,6 @@ function readStoredPreferences(): Preferences {
       parallax?: unknown;
       transparencyEnabled?: unknown;
       parallaxEnabled?: unknown;
-      font?: unknown;
     };
 
     return {
@@ -59,7 +50,6 @@ function readStoredPreferences(): Preferences {
       parallax: normalizePreference(
         parsedPreferences.parallax ?? parsedPreferences.parallaxEnabled,
       ),
-      font: normalizeFontPreference(parsedPreferences.font),
     };
   } catch {
     localStorage.removeItem(STORAGE_KEY);
@@ -140,10 +130,6 @@ export function PreferencesProvider({
       : "off";
   }, [transparencyEnabled]);
 
-  useEffect(() => {
-    document.documentElement.dataset.font = preferences.font;
-  }, [preferences.font]);
-
   setMotionEnabled(parallaxEnabled);
 
   if (!hasLoadedPreferences) {
@@ -158,8 +144,6 @@ export function PreferencesProvider({
       setPreferences((current) => ({ ...current, transparency })),
     setParallax: (parallax: EffectPreference) =>
       setPreferences((current) => ({ ...current, parallax })),
-    setFont: (font: FontPreference) =>
-      setPreferences((current) => ({ ...current, font })),
   };
 
   return (

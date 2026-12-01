@@ -1,13 +1,23 @@
-import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import { Chiron_GoRound_TC, Nunito, Zen_Maru_Gothic } from "next/font/google";
 
-export const notoSans = Noto_Sans_JP({
-  weight: ["400", "500", "700"],
+export const nunito = Nunito({
+  weight: "400",
   display: "swap",
-  variable: "--font-noto-sans",
+  subsets: ["latin"],
+  variable: "--font-nunito",
 });
 
-export const notoSerif = Noto_Serif_JP({
-  weight: ["400", "500", "700"],
+export const chironGoRoundTC = Chiron_GoRound_TC({
+  weight: "400",
   display: "swap",
-  variable: "--font-noto-serif",
+  subsets: ["latin"],
+  adjustFontFallback: false,
+  variable: "--font-chiron-go-round-tc",
+});
+
+export const zenMaruGothic = Zen_Maru_Gothic({
+  weight: "400",
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-zen-maru-gothic",
 });

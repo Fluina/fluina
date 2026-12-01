@@ -16,6 +16,12 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Component development
+
+Run Storybook with `bun run storybook` to develop UI components in isolation.
+Stories are colocated with components using the `*.stories.tsx` naming pattern.
+Build a static Storybook with `bun run build-storybook`.
+
 The API server requires an OpenRouter API key. Set `OPENROUTER_API_KEY` in
 `.env.local` before starting the app. `OPENROUTER_MODEL` is optional and
 defaults to `openrouter/free`, which routes requests to an available free model.

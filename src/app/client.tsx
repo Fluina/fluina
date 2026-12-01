@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { ThemeProvider, useTheme } from "next-themes";
 import { useEffect } from "react";
 import { PreferencesProvider, usePreferences } from "@/app/preferences";
+import { DebugOverlay } from "@/components/parts/debug-overlay";
 
 function ThemeFaviconSync() {
   const { theme, resolvedTheme } = useTheme();
@@ -41,6 +42,7 @@ export default function Client({ children }: { children: React.ReactNode }) {
       <PreferencesProvider>
         <MotionPreferences>
           <ThemeFaviconSync />
+          <DebugOverlay />
           <main className="size-full overflow-clip flex justify-center items-center pt-[env(safe-area-inset-top,1rem)] pb-[env(safe-area-inset-bottom,1rem)] pl-[env(safe-area-inset-left,1rem)] pr-[env(safe-area-inset-right,1rem)]">
             {children}
           </main>

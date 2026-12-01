@@ -92,8 +92,9 @@ import {
 } from "@/lib/chat-archive";
 import { saveCodeFile } from "@/lib/code-file";
 import { getDragOpacity, THEME, TRANSITION } from "@/lib/motion";
-import { useIsMobile, useOS } from "@/lib/os";
+import { useIsMobile } from "@/lib/os";
 import { getScrollFadeSize, useNativeScroll } from "@/lib/scroll";
+import { SHORTCUTS, useKeyboardShortcuts } from "@/lib/shortcuts";
 
 const PLACEHOLDERS = [
   "Fluinaに訊いてみて！",
@@ -292,7 +293,7 @@ const FilePreview = ({
 
         {badge && (
           <div className="absolute left-1 right-1 bottom-1">
-            <span className="block text-xs text-center font-light truncate w-full p-1 border border-back-5 bg-back-3 rounded-2xl">
+            <span className="block text-xs text-center truncate w-full p-1 border border-back-5 bg-back-3 rounded-2xl">
               {badge}
             </span>
           </div>
@@ -308,7 +309,7 @@ const FilePreview = ({
       </span>
 
       {badge && (
-        <span className="text-xs text-center font-light truncate w-full p-1 border border-back-5 bg-back-3 rounded-2xl">
+        <span className="text-xs text-center truncate w-full p-1 border border-back-5 bg-back-3 rounded-2xl">
           {badge}
         </span>
       )}
@@ -632,7 +633,7 @@ const MarkdownLink = ({
     <a
       {...props}
       ref={linkRef}
-      className={`${props.className ?? ""} inline-block max-w-full wrap-anywhere leading-normal mx-2 my-1 outline-none all hover:scale-(--button-hover-scale) active:scale-(--button-press-scale) active:[&>*:not(:first-child)]:scale-(--button-content-press-scale) focus-visible:scale-(--button-hover-scale) focus-visible:ring-2 focus-visible:ring-fore-1 data-keyboard-pressed:scale-(--button-press-scale) data-keyboard-pressed:[&>*:not(:first-child)]:scale-(--button-content-press-scale)`}
+      className={`${props.className ?? ""} inline-block max-w-full wrap-anywhere leading-normal mx-2 my-1 outline-none all data-hover:scale-(--button-hover-scale) active:scale-(--button-press-scale) active:[&>*:not(:first-child)]:scale-(--button-content-press-scale) focus-visible:scale-(--button-hover-scale) focus-visible:ring-2 focus-visible:ring-fore-1 data-keyboard-pressed:scale-(--button-press-scale) data-keyboard-pressed:[&>*:not(:first-child)]:scale-(--button-content-press-scale)`}
       href={incomplete ? undefined : href}
       target={isFragment ? "_self" : props.target}
       data-keyboard-pressed={keyboardPressed ? "" : undefined}
@@ -1279,7 +1280,7 @@ const MarkdownCode = ({
                     width: "var(--code-line-number-width)",
                     justifyContent: "flex-end",
                   }}
-                  shape="circle"
+                  shape="square"
                   data-code-line-control="number"
                   excludeFromTabOrder={
                     validTabStop.lineIndex !== lineIndex ||
@@ -1314,7 +1315,7 @@ const MarkdownCode = ({
                     style={{
                       left: "calc(var(--code-line-number-width) + 0.5ch)",
                     }}
-                    shape="circle"
+                    shape="square"
                     data-code-line-control="fold"
                     excludeFromTabOrder={
                       validTabStop.lineIndex !== lineIndex ||
@@ -1599,7 +1600,7 @@ const CodeControls = ({
           <Tooltip content={copied ? "完了" : "コピー"} placement="bottom">
             <Button
               aria-label="Copy code"
-              shape="circle"
+              shape="square"
               className="size-7.5"
               onPress={() => void copy()}
             >
@@ -1631,7 +1632,7 @@ const CodeControls = ({
           <Tooltip content="保存" placement="bottom">
             <Button
               aria-label="Save code"
-              shape="circle"
+              shape="square"
               className="size-7.5"
               onPress={() => void save()}
             >
@@ -1641,7 +1642,7 @@ const CodeControls = ({
           <Tooltip content={fullscreen ? "縮小" : "拡大"} placement="bottom">
             <Button
               aria-label={fullscreen ? "Close expanded code" : "Expand code"}
-              shape="circle"
+              shape="square"
               className="size-7.5"
               onPress={toggle}
             >
@@ -2867,7 +2868,6 @@ const insertTextIntoEditor = (editor: HTMLDivElement, text: string) => {
 const PAGE_LOAD_EXTRA_DELAY_MS = 250;
 
 export default function Ask() {
-  const os = useOS();
   const isMobile = useIsMobile();
   const { parallaxEnabled } = usePreferences();
 
@@ -5146,113 +5146,68 @@ export default function Ask() {
     return () => window.removeEventListener("paste", handleGlobalPaste);
   }, [handleFilesAdded]);
 
+  useKeyboardShortcuts({
+    scope: { kind: "page", page: "ask" },
+    handlers: {
+      askPasteFile: () => handlePasteClipboardAsFile(),
+      askToggleComposer: () => {
+        if (isScrollable || isExpanded) {
+          captureCaretPosition();
+          toggleComposerExpanded();
+        }
+      },
+      askSend: () => {
+        if (hasInput) formRef.current?.requestSubmit();
+      },
+      askClearFiles: () => handleClearFiles(),
+    },
+    dependencies: [
+      isScrollable,
+      isExpanded,
+      hasInput,
+      captureCaretPosition,
+      toggleComposerExpanded,
+      handleClearFiles,
+      handlePasteClipboardAsFile,
+    ],
+  });
+
+  useKeyboardShortcuts({
+    scope: { kind: "area", page: "ask", area: "composer" },
+    target: editorRef,
+    handlers: {
+      askClearText: () => {
+        setValue("");
+        if (editorRef.current) editorRef.current.innerText = "";
+        collapseComposer();
+        editorRef.current?.focus();
+      },
+    },
+    dependencies: [collapseComposer],
+  });
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const activeEl = document.activeElement;
-      const isOtherInputFocused =
-        activeEl?.tagName === "INPUT" ||
-        activeEl?.tagName === "TEXTAREA" ||
-        ((activeEl as HTMLElement)?.isContentEditable &&
-          activeEl !== editorRef.current);
-
-      if (isOtherInputFocused) return;
-
-      const isFilePasteShortcut =
-        os === "mac"
-          ? e.metaKey &&
-            e.shiftKey &&
-            e.altKey &&
-            (e.key.toLowerCase() === "v" || e.code === "KeyV")
-          : e.ctrlKey &&
-            e.shiftKey &&
-            e.altKey &&
-            (e.key.toLowerCase() === "v" || e.code === "KeyV");
-
-      if (isFilePasteShortcut) {
-        e.preventDefault();
-        handlePasteClipboardAsFile();
-        return;
-      }
-
-      const modifierPressed =
-        os === "mac"
-          ? e.metaKey && e.shiftKey && e.altKey
-          : e.ctrlKey && e.shiftKey && e.altKey;
-
-      if (modifierPressed) {
-        const key = e.key.toLowerCase();
-
-        if (e.key === "Backspace") {
-          e.preventDefault();
-          setValue("");
-          if (editorRef.current) editorRef.current.innerText = "";
-          collapseComposer();
-
-          editorRef.current?.focus();
-
-          return;
-        }
-
-        if (e.code === "Space") {
-          e.preventDefault();
-          if (isScrollable || isExpanded) {
-            captureCaretPosition();
-            toggleComposerExpanded();
-          }
-          return;
-        }
-
-        if (key === "a") {
-          e.preventDefault();
-          return;
-        }
-
-        if (key === "m") {
-          e.preventDefault();
-          return;
-        }
-
-        if (key === "s") {
-          e.preventDefault();
-          if (hasInput) {
-            formRef.current?.requestSubmit();
-          }
-          return;
-        }
-
-        if (key === "x") {
-          e.preventDefault();
-          handleClearFiles();
-          return;
-        }
-      }
-
+    const handleTextInputShortcut = (event: KeyboardEvent) => {
+      const activeElement = document.activeElement;
       const isInputFocused =
-        activeEl?.tagName === "INPUT" ||
-        activeEl?.tagName === "TEXTAREA" ||
-        (activeEl as HTMLElement)?.isContentEditable;
+        activeElement?.tagName === "INPUT" ||
+        activeElement?.tagName === "TEXTAREA" ||
+        (activeElement as HTMLElement)?.isContentEditable;
 
-      if (!isInputFocused) {
-        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          editorRef.current?.focus();
-        }
+      if (
+        !isInputFocused &&
+        event.key.length === 1 &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+      ) {
+        editorRef.current?.focus();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    os,
-    isScrollable,
-    isExpanded,
-    hasInput,
-    captureCaretPosition,
-    toggleComposerExpanded,
-    collapseComposer,
-    handleClearFiles,
-    handlePasteClipboardAsFile,
-  ]);
+    window.addEventListener("keydown", handleTextInputShortcut);
+    return () => window.removeEventListener("keydown", handleTextInputShortcut);
+  }, []);
 
   useEffect(() => {
     if (hasValue) return;
@@ -5402,7 +5357,7 @@ export default function Ask() {
                 size={64}
               />
 
-              <p className="text-center font-sans-serif text-2xl font-medium text-fore-1 text-shadow-lg">
+              <p className="text-center text-2xl text-fore-1 text-shadow-lg">
                 {dragFileCount}ファイルをドロップして添付！
               </p>
             </div>
@@ -5691,7 +5646,7 @@ export default function Ask() {
                                   <Button
                                     onPress={handleCancelEdit}
                                     aria-label="Cancel Edit"
-                                    shape="circle"
+                                    shape="square"
                                     className="bg-back-2"
                                   >
                                     <X />
@@ -5705,7 +5660,7 @@ export default function Ask() {
                                       !editingValue.trim() || isLoading
                                     }
                                     aria-label="Save Edit"
-                                    shape="circle"
+                                    shape="square"
                                     color="primary"
                                   >
                                     <Check className="text-back-1_" />
@@ -5731,7 +5686,7 @@ export default function Ask() {
                                     onPress={() => handleRetryMessage(msg.id)}
                                     isDisabled={isLoading}
                                     aria-label="Retry"
-                                    shape="circle"
+                                    shape="square"
                                     className="size-5"
                                   >
                                     <RotateCcw
@@ -5746,7 +5701,7 @@ export default function Ask() {
                                     onPress={() => handleStartEdit(msg)}
                                     isDisabled={isLoading}
                                     aria-label="Edit"
-                                    shape="circle"
+                                    shape="square"
                                     className="size-5"
                                   >
                                     <Pencil size={16} className="text-fore-5" />
@@ -5759,7 +5714,7 @@ export default function Ask() {
                                       handleCopyMessage(msg.content)
                                     }
                                     aria-label="Copy"
-                                    shape="circle"
+                                    shape="square"
                                     className="size-5"
                                   >
                                     <Copy size={16} className="text-fore-5" />
@@ -5777,7 +5732,7 @@ export default function Ask() {
                                         handleCopyMessage(msg.content)
                                       }
                                       aria-label="Copy"
-                                      shape="circle"
+                                      shape="square"
                                       className="size-5"
                                     >
                                       <Copy size={16} className="text-fore-5" />
@@ -5870,7 +5825,7 @@ export default function Ask() {
                   <Button
                     onPress={cancelVoiceInput}
                     aria-label="Cancel voice input"
-                    shape="circle"
+                    shape="square"
                   >
                     <X />
                   </Button>
@@ -5878,15 +5833,12 @@ export default function Ask() {
               ) : (
                 <Tooltip
                   content="添付"
-                  shortcut={{
-                    mac: ["⌘", "Shift", "Option", "A"],
-                    windows: ["Ctrl", "Shift", "Alt", "A"],
-                  }}
+                  shortcut={SHORTCUTS.pages.ask.page.askAttach}
                 >
                   <Menu.Trigger>
                     <Button
                       aria-label="Attatch"
-                      shape="circle"
+                      shape="square"
                       className="bg-back-2"
                     >
                       <Plus className="text-fore-1" />
@@ -5918,7 +5870,7 @@ export default function Ask() {
                         <>
                           <Menu.Item
                             icon={<Paperclip />}
-                            shortcut="Ctrl+Shift+Alt+U"
+                            shortcut={SHORTCUTS.pages.ask.page.askPasteFileMenu}
                             onAction={() => fileInputRef.current?.click()}
                           >
                             ファイルを添付
@@ -6045,15 +5997,14 @@ export default function Ask() {
                             <Tooltip
                               content="削除"
                               placement="left"
-                              shortcut={{
-                                mac: ["Delete"],
-                                windows: ["Backspace"],
-                              }}
+                              shortcut={
+                                SHORTCUTS.pages.ask.page.askRemoveAttachment
+                              }
                             >
                               <Button
                                 onPress={() => handleRemoveFile(fileIndex)}
                                 aria-label="Remove the file"
-                                shape="circle"
+                                shape="square"
                                 className="absolute top-1 right-1 border border-back-5 bg-back-3 md:opacity-0 max-md:opacity-100 group-focus-within:opacity-100 md:group-hover:opacity-100"
                               >
                                 <X />
@@ -6087,15 +6038,12 @@ export default function Ask() {
                   <Tooltip
                     content="消去"
                     placement="left"
-                    shortcut={{
-                      mac: ["⌘", "Shift", "Option", "X"],
-                      windows: ["Ctrl", "Shift", "Alt", "X"],
-                    }}
+                    shortcut={SHORTCUTS.pages.ask.page.askClearFiles}
                   >
                     <Button
                       onPress={handleClearFiles}
                       aria-label="Clear Files"
-                      shape="circle"
+                      shape="square"
                     >
                       <Trash2 />
                     </Button>
@@ -6272,15 +6220,12 @@ export default function Ask() {
                   <Tooltip
                     content="削除"
                     placement={isAdjusted ? "left" : "bottom"}
-                    shortcut={{
-                      mac: ["⌘", "Shift", "Option", "Delete"],
-                      windows: ["Ctrl", "Shift", "Alt", "Backspace"],
-                    }}
+                    shortcut={SHORTCUTS.pages.ask.areas.composer.askClearText}
                   >
                     <Button
                       onPress={handleClearText}
                       aria-label="Clear Text"
-                      shape="circle"
+                      shape="square"
                     >
                       <Delete />
                     </Button>
@@ -6310,10 +6255,7 @@ export default function Ask() {
                   <Tooltip
                     content={isExpanded ? "縮小" : "拡大"}
                     placement={isAdjusted ? "left" : "bottom"}
-                    shortcut={{
-                      mac: ["⌘", "Shift", "Option", "Space"],
-                      windows: ["Ctrl", "Shift", "Alt", "Space"],
-                    }}
+                    shortcut={SHORTCUTS.pages.ask.page.askToggleComposer}
                   >
                     <Button
                       onPress={() => {
@@ -6321,7 +6263,7 @@ export default function Ask() {
                         toggleComposerExpanded();
                       }}
                       aria-label={isExpanded ? "Minimize" : "Maximize"}
-                      shape="circle"
+                      shape="square"
                     >
                       <AnimatePresence mode="popLayout" initial={false}>
                         {isExpanded ? (
@@ -6382,10 +6324,7 @@ export default function Ask() {
                 shortcut={
                   isVoiceRecording
                     ? undefined
-                    : {
-                        mac: ["⌘", "Shift", "Option", "M"],
-                        windows: ["Ctrl", "Shift", "Alt", "M"],
-                      }
+                    : SHORTCUTS.pages.ask.page.askMicrophone
                 }
               >
                 <Button
@@ -6394,7 +6333,7 @@ export default function Ask() {
                   }
                   isDisabled={isLoading}
                   aria-label={isVoiceRecording ? "Stop voice input" : "Mic"}
-                  shape="circle"
+                  shape="square"
                   className="bg-back-2"
                   color={isVoiceRecording ? "caution" : undefined}
                 >
@@ -6439,12 +6378,7 @@ export default function Ask() {
                         : "会話"
                 }
                 shortcut={
-                  isLoading
-                    ? undefined
-                    : {
-                        mac: ["⌘", "Shift", "Option", "S"],
-                        windows: ["Ctrl", "Shift", "Alt", "S"],
-                      }
+                  isLoading ? undefined : SHORTCUTS.pages.ask.page.askSend
                 }
               >
                 <Button
@@ -6456,7 +6390,7 @@ export default function Ask() {
                   aria-label={
                     isLoading ? "Stop" : hasInput ? "Send" : "Converse"
                   }
-                  shape="circle"
+                  shape="square"
                   color={isLoading ? "caution" : "primary"}
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
