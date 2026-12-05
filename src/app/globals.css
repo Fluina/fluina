@@ -63,7 +63,7 @@
   --color-blue: hsl(195, 100%, 50%);
 
   --font-global:
-    var(--font-dinish), "ResourceHanRoundedTC", "ResourceHanRoundedTC",
+    var(--font-dinish), "ResourceHanRoundedSC", "ResourceHanRoundedTC",
     "ResourceHanRoundedHC", "ResourceHanRoundedJ", "ResourceHanRoundedK",
     system-ui;
 
