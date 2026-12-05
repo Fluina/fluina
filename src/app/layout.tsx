@@ -4,10 +4,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "@/components/designs/font.css";
 import "@/components/designs/scroll.css";
 import "@/components/designs/markdown.css";
 import Client from "@/app/client";
-import { chironGoRoundTC, nunito, zenMaruGothic } from "@/app/fonts";
+import { dinish } from "@/app/fonts";
 import Server from "@/app/server";
 
 export const metadata: Metadata = {
@@ -29,12 +30,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const fontVariables = dinish.variable;
+
   return (
     <html
       lang="ja"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${nunito.variable} ${chironGoRoundTC.variable} ${zenMaruGothic.variable}`}
+      className={fontVariables}
     >
       <head>
         <Server />

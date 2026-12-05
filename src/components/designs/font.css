@@ -1,0 +1,270 @@
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+3000-303F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3040-30FF, U+31C0-31EF, U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+4E00-62FF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+6300-7FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p5.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+8000-9FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedSC";
+  src: url("/fonts/ResourceHanRoundedSC-VF-p6.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+AC00-D7AF, U+F900-FAFF, U+FE30-FE4F;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+FF01, U+FF0C, U+FF0E, U+FF1A-FF1B, U+FF1F;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3040-30FF, U+31C0-31EF, U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+4E00-62FF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+6300-7FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p5.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+8000-9FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedJ";
+  src: url("/fonts/ResourceHanRoundedJ-VF-p6.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+F900-FAFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p1.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+3000-303F, U+FF01, U+FF0C, U+FF0E, U+FF1A-FF1B, U+FF1F;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p2.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p3.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+4E00-62FF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p4.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+6300-7FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p5.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+8000-9FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedTC";
+  src: url("/fonts/ResourceHanRoundedTC-VF-p6.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+F900-FAFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p1.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+3000-303F, U+FF01, U+FF0C, U+FF0E, U+FF1A-FF1B, U+FF1F;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p2.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p3.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+4E00-62FF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p4.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+6300-7FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p5.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+8000-9FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedHC";
+  src: url("/fonts/ResourceHanRoundedHC-VF-p6.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+F900-FAFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p1.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range:
+    U+3000-303F, U+FF01, U+FF0C, U+FF0E, U+FF1A-FF1B, U+FF1F, U+AC00-D7AF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p2.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+3400-4DBF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p3.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+4E00-62FF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p4.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+6300-7FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p5.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+8000-9FFF;
+}
+
+@font-face {
+  font-family: "ResourceHanRoundedK";
+  src: url("/fonts/ResourceHanRoundedK-VF-p6.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+F900-FAFF;
+}

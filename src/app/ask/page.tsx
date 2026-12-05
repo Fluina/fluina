@@ -27,6 +27,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import type { PanInfo } from "motion/react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -37,7 +38,10 @@ import Image from "next/image";
 import type {
   ComponentPropsWithoutRef,
   CSSProperties,
+  FormEvent as ReactFormEvent,
+  KeyboardEvent as ReactKeyboardEvent,
   ReactNode,
+  PointerEvent as ReactPointerEvent,
   SyntheticEvent,
 } from "react";
 import {
@@ -1577,7 +1581,7 @@ const CodeControls = ({
           borderTopRightRadius: fullscreen || isSticky ? 0 : 16,
         }}
         className={`flex items-center justify-between gap-2 border-b border-back-5 px-2 py-1 bg-back-2 ${fullscreen ? "" : "sticky top-0 z-20"} ${dragHandle ? "touch-none cursor-grab active:cursor-grabbing" : ""}`}
-        onPointerDown={(event) => {
+        onPointerDown={(event: ReactPointerEvent<HTMLDivElement>) => {
           if (!dragHandle) return;
           if (
             event.target instanceof Element &&
@@ -2350,12 +2354,18 @@ const CodeDialogProvider = ({
                     dragListener={false}
                     dragConstraints={{ top: 0, bottom: 0 }}
                     dragElastic={{ top: 0.05, bottom: 0.8 }}
-                    onDrag={(_, { offset }) => {
+                    onDrag={(
+                      _event: MouseEvent | TouchEvent | PointerEvent,
+                      { offset }: PanInfo,
+                    ) => {
                       setBackdropOpacity(
                         getDragOpacity(offset.y, window.innerHeight),
                       );
                     }}
-                    onDragEnd={(_, { offset, velocity }) => {
+                    onDragEnd={(
+                      _event: MouseEvent | TouchEvent | PointerEvent,
+                      { offset, velocity }: PanInfo,
+                    ) => {
                       if (
                         offset.y > CODE_DISMISS_DISTANCE ||
                         velocity.y > CODE_DISMISS_VELOCITY
@@ -5580,12 +5590,16 @@ export default function Ask() {
                                 {isEditing ? (
                                   <motion.div
                                     ref={editingRef}
-                                    onInput={(e) => {
+                                    onInput={(
+                                      e: ReactFormEvent<HTMLDivElement>,
+                                    ) => {
                                       setEditingValue(
                                         getEditableText(e.currentTarget),
                                       );
                                     }}
-                                    onKeyDown={(e) => {
+                                    onKeyDown={(
+                                      e: ReactKeyboardEvent<HTMLDivElement>,
+                                    ) => {
                                       if (e.key === "Enter" && !e.shiftKey) {
                                         e.preventDefault();
                                         handleSubmitEdit(msg.id);
@@ -6151,7 +6165,7 @@ export default function Ask() {
               >
                 <motion.div
                   ref={editorRef}
-                  onInput={(e) => {
+                  onInput={(e: ReactFormEvent<HTMLDivElement>) => {
                     const rawText = getEditableText(e.currentTarget);
                     const inputEvent = e.nativeEvent as InputEvent;
                     const isLineBreak =
