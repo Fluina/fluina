@@ -33,8 +33,7 @@ yarn-error.log*
 
 # env files
 .env*
-.env.keys
-!.env
+!.env.json
 
 # vercel
 .vercel

@@ -1,5 +1,4 @@
 .env*
-.env.keys
 node_modules
 .git
 .next
@@ -8,4 +7,4 @@ test-results
 playwright-report
 renderer
 
-!.env
+!.env.json

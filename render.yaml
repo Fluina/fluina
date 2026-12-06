@@ -6,7 +6,7 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/ask/time
     envVars:
-      - key: DOTENV_PRIVATE_KEY
+      - key: MISE_SOPS_AGE_KEY
         sync: false
   - name: fluina-manim-renderer
     type: web

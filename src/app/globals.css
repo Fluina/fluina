@@ -56,12 +56,6 @@
   --color-warning: hsl(15, 100%, 50%);
   --color-middle: hsl(0, 0%, 50%);
 
-  --color-red: hsl(15, 100%, 50%);
-  --color-orange: hsl(30, 100%, 50%);
-  --color-yellow: hsl(45, 100%, 50%);
-  --color-green: hsl(135, 100%, 25%);
-  --color-blue: hsl(195, 100%, 50%);
-
   --font-global:
     var(--font-dinish), "ResourceHanRoundedCN", "ResourceHanRoundedTW",
     "ResourceHanRoundedHK", "ResourceHanRoundedJP", "ResourceHanRoundedKR",

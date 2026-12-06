@@ -1,13 +1,16 @@
-FROM oven/bun:1.4.4
+FROM ghcr.io/jdx/mise:2026.10.4-debian
 
 WORKDIR /app
 
+COPY mise.toml ./
+RUN mise trust && mise install
+
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+RUN mise exec -- bun install --frozen-lockfile
 
 COPY . .
-RUN bun run build:api
+RUN MISE_SOPS_STRICT=false mise exec -- bun run build:api
 
 EXPOSE 3001
 
-CMD ["bunx", "dotenvx", "run", "--", "bun", "run", "build/api/index.js"]
+CMD ["mise", "run", "start-api"]

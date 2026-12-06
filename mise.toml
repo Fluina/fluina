@@ -1,2 +1,16 @@
 [tools]
 bun = "1.4.4"
+age = "1.4.0"
+sops = "3.13.3"
+
+[env]
+_.file = { path = ".env.json", redact = true }
+
+[tasks.dev]
+run = "bun run dev"
+
+[tasks.build]
+run = "bun run build"
+
+[tasks.start-api]
+run = "bun run build/api/index.js"

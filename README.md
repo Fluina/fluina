@@ -2,16 +2,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Trust the project config, install its tools, and start the development servers:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+mise trust
+mise install
+mise exec -- bun install --frozen-lockfile
+mise run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -22,9 +19,11 @@ Run Storybook with `bun run storybook` to develop UI components in isolation.
 Stories are colocated with components using the `*.stories.tsx` naming pattern.
 Build a static Storybook with `bun run build-storybook`.
 
-The API server requires an OpenRouter API key. Set `OPENROUTER_API_KEY` in
-`.env.local` before starting the app. `OPENROUTER_MODEL` is optional and
-defaults to `openrouter/free`, which routes requests to an available free model.
+Environment variables are stored in the SOPS-encrypted `.env.json` and loaded
+by mise. Keep the age identity outside the repository. To edit the file, set
+`SOPS_AGE_KEY_FILE` to that identity file and run `mise exec -- sops .env.json`.
+`OPENROUTER_API_KEY` is required. `OPENROUTER_MODEL` is optional and defaults
+to `openrouter/free`, which routes requests to an available free model.
 Voice transcription uses the browser's built-in SpeechRecognition API when
 available. Browser support and network requirements depend on the browser's
 recognition service.
@@ -35,27 +34,20 @@ review the account's [Privacy Settings](https://openrouter.ai/settings/privacy).
 ### Deploy the Fluina API
 
 The root `render.yaml` includes a `fluina-api` Docker web service. Deploy it as
-a Render Blueprint and provide `DOTENV_PRIVATE_KEY` when prompted. The API
-container decrypts the repository's encrypted root `.env` at startup, so the
-API secrets remain managed there rather than being duplicated in Render.
+a Render Blueprint and provide `MISE_SOPS_AGE_KEY` when prompted. Use the
+`AGE-SECRET-KEY-...` identity line from your local age identity file; keep it
+private and do not add it to the repository. The API container loads the
+committed SOPS-encrypted `.env.json` through mise, so the API secrets remain
+managed there rather than being duplicated in Render.
 After the service is live, verify its public URL by opening `/api/ask/time`;
 it should return a JSON object containing `now`.
 
 Set `NEXT_PUBLIC_API_URL` to the API service's public base URL, without a
 trailing slash or `/api`, in the environment used to build the Next.js site.
-For example, update the encrypted root `.env` with:
-
-```bash
-bunx dotenvx set NEXT_PUBLIC_API_URL "https://<fluina-api-service>.onrender.com"
-```
-
-For the API service to decrypt `.env`, set the same `DOTENV_PRIVATE_KEY` in
-Render's `fluina-api` environment. Do not set `OPENROUTER_API_KEY` separately
-there.
-
-If the frontend is built by a hosting provider such as Vercel, set the same
-value in that project's build environment; a local `.env` file is not
-automatically available to a remote build.
+For local builds, update `NEXT_PUBLIC_API_URL` in `.env.json` using SOPS. For a
+frontend built by a hosting provider such as Vercel, set
+`NEXT_PUBLIC_API_URL` in that project's build environment; the encrypted
+environment file is loaded locally and by the API container, not by Vercel.
 
 Rebuild and redeploy the frontend after changing this value because Next.js
 embeds `NEXT_PUBLIC_` variables into the client bundle at build time. Keep
@@ -66,8 +58,8 @@ embeds `NEXT_PUBLIC_` variables into the client bundle at build time. Keep
 The Fluina API uploads attachments directly from the browser to a **private**
 Cloudflare R2 bucket, then passes short-lived signed URLs to OpenRouter for
 images and PDFs. Text attachments are read by the API from that bucket. Set
-these variables on the Fluina API service, using an R2 token with access to the
-private upload bucket:
+these variables in the encrypted `.env.json`, using an R2 token with access to
+the private upload bucket:
 
 - `R2_ACCOUNT_ID`
 - `R2_ACCESS_KEY_ID`
@@ -91,8 +83,8 @@ validated video scene description to the separate Manim renderer in
 never executed. Static or interactive diagrams belong to a future client-side
 renderer.
 
-Deploy the root `render.yaml` as a Render Blueprint, then set these variables
-on the Fluina API service:
+Deploy the root `render.yaml` as a Render Blueprint, then store these variables
+for the Fluina API in the encrypted `.env.json`:
 
 - `MANIM_RENDERER_URL`: the public URL of the Render service, without a trailing
   slash.
