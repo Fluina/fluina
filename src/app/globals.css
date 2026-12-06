@@ -63,8 +63,8 @@
   --color-blue: hsl(195, 100%, 50%);
 
   --font-global:
-    var(--font-dinish), "ResourceHanRoundedSC", "ResourceHanRoundedTC",
-    "ResourceHanRoundedHC", "ResourceHanRoundedJ", "ResourceHanRoundedK",
+    var(--font-dinish), "ResourceHanRoundedCN", "ResourceHanRoundedTW",
+    "ResourceHanRoundedHK", "ResourceHanRoundedJP", "ResourceHanRoundedKR",
     system-ui;
 
   --transition-duration: 500ms;
