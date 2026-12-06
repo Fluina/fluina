@@ -32,6 +32,29 @@ OpenRouter account privacy settings (including Zero Data Retention) can exclude
 all free providers. If that happens, choose a compatible model/provider or
 review the account's [Privacy Settings](https://openrouter.ai/settings/privacy).
 
+### Deploy the Fluina API
+
+The root `render.yaml` includes a `fluina-api` Docker web service. Deploy it as
+a Render Blueprint and provide `OPENROUTER_API_KEY` when prompted. After the
+service is live, verify its public URL by opening `/api/ask/time`; it should
+return a JSON object containing `now`.
+
+Set `NEXT_PUBLIC_API_URL` to the API service's public base URL, without a
+trailing slash or `/api`, in the environment used to build the Next.js site.
+For example, update the encrypted root `.env` with:
+
+```bash
+bunx dotenvx set NEXT_PUBLIC_API_URL "https://<fluina-api-service>.onrender.com"
+```
+
+If the frontend is built by a hosting provider such as Vercel, set the same
+value in that project's build environment; a local `.env` file is not
+automatically available to a remote build.
+
+Rebuild and redeploy the frontend after changing this value because Next.js
+embeds `NEXT_PUBLIC_` variables into the client bundle at build time. Keep
+`http://localhost:3001` only when intentionally using a local API server.
+
 ### User attachment uploads
 
 The Fluina API uploads attachments directly from the browser to a **private**
