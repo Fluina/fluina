@@ -10,4 +10,4 @@ RUN bun run build:api
 
 EXPOSE 3001
 
-CMD ["bun", "run", "build/api/index.js"]
+CMD ["bunx", "dotenvx", "run", "--", "bun", "run", "build/api/index.js"]

@@ -35,9 +35,11 @@ review the account's [Privacy Settings](https://openrouter.ai/settings/privacy).
 ### Deploy the Fluina API
 
 The root `render.yaml` includes a `fluina-api` Docker web service. Deploy it as
-a Render Blueprint and provide `OPENROUTER_API_KEY` when prompted. After the
-service is live, verify its public URL by opening `/api/ask/time`; it should
-return a JSON object containing `now`.
+a Render Blueprint and provide `DOTENV_PRIVATE_KEY` when prompted. The API
+container decrypts the repository's encrypted root `.env` at startup, so the
+API secrets remain managed there rather than being duplicated in Render.
+After the service is live, verify its public URL by opening `/api/ask/time`;
+it should return a JSON object containing `now`.
 
 Set `NEXT_PUBLIC_API_URL` to the API service's public base URL, without a
 trailing slash or `/api`, in the environment used to build the Next.js site.
@@ -46,6 +48,10 @@ For example, update the encrypted root `.env` with:
 ```bash
 bunx dotenvx set NEXT_PUBLIC_API_URL "https://<fluina-api-service>.onrender.com"
 ```
+
+For the API service to decrypt `.env`, set the same `DOTENV_PRIVATE_KEY` in
+Render's `fluina-api` environment. Do not set `OPENROUTER_API_KEY` separately
+there.
 
 If the frontend is built by a hosting provider such as Vercel, set the same
 value in that project's build environment; a local `.env` file is not
