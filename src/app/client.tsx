@@ -2,8 +2,14 @@
 import { MotionConfig } from "motion/react";
 import { ThemeProvider, useTheme } from "next-themes";
 import { useEffect } from "react";
-import { PreferencesProvider, usePreferences } from "@/app/preferences";
+import {
+  type EffectPreferenceOverrides,
+  PreferencesProvider,
+  usePreferences,
+} from "@/app/preferences";
 import { DebugOverlay } from "@/components/parts/debug-overlay";
+
+export type ClientThemeMode = "system" | "light" | "dark";
 
 function ThemeFaviconSync() {
   const { theme, resolvedTheme } = useTheme();
@@ -36,18 +42,46 @@ function MotionPreferences({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function ClientProviders({
+  children,
+  effectPreferences,
+  themeMode = "system",
+  themeStorageKey = "theme",
+}: {
+  children?: React.ReactNode;
+  effectPreferences?: EffectPreferenceOverrides;
+  themeMode?: ClientThemeMode;
+  themeStorageKey?: string;
+}) {
+  const content = (
+    <PreferencesProvider overrides={effectPreferences}>
+      <MotionPreferences>
+        <ThemeFaviconSync />
+        {children}
+      </MotionPreferences>
+    </PreferencesProvider>
+  );
+
+  return (
+    <ThemeProvider
+      attribute="data-theme"
+      defaultTheme="system"
+      enableSystem
+      forcedTheme={themeMode === "system" ? undefined : themeMode}
+      storageKey={themeStorageKey}
+    >
+      {content}
+    </ThemeProvider>
+  );
+}
+
 export default function Client({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
-      <PreferencesProvider>
-        <MotionPreferences>
-          <ThemeFaviconSync />
-          <DebugOverlay />
-          <main className="size-full overflow-clip flex justify-center items-center pt-[env(safe-area-inset-top,1rem)] pb-[env(safe-area-inset-bottom,1rem)] pl-[env(safe-area-inset-left,1rem)] pr-[env(safe-area-inset-right,1rem)]">
-            {children}
-          </main>
-        </MotionPreferences>
-      </PreferencesProvider>
-    </ThemeProvider>
+    <ClientProviders>
+      <DebugOverlay />
+      <main className="size-full overflow-clip flex justify-center items-center pt-[env(safe-area-inset-top,1rem)] pb-[env(safe-area-inset-bottom,1rem)] pl-[env(safe-area-inset-left,1rem)] pr-[env(safe-area-inset-right,1rem)]">
+        {children}
+      </main>
+    </ClientProviders>
   );
 }

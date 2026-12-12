@@ -6,7 +6,7 @@ import {
 } from "@/components/parts/button";
 
 const meta = {
-  title: "Components/Button",
+  title: "Components/Parts/Button",
   component: Button,
   args: {
     children: "Button",
@@ -23,6 +23,11 @@ const meta = {
     color: {
       control: "select",
       options: Object.keys(buttonVariants.variants.color),
+    },
+  },
+  parameters: {
+    controls: {
+      include: ["ripple", "shape", "color"],
     },
   },
 } satisfies Meta<typeof Button>;

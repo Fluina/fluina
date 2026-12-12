@@ -9,8 +9,8 @@ export interface UseNativeScrollOptions<T extends HTMLElement = HTMLElement> {
   enableEdgeFade?: boolean;
   elementRef?: RefObject<T | null>;
   onEdgeClick?: (edge: ScrollEdge) => boolean;
-  onScroll?: (viewport: HTMLElement) => void;
-  onInit?: (viewport: HTMLElement) => (() => void) | undefined;
+  onScroll?: (viewport: T) => void;
+  onInit?: (viewport: T) => (() => void) | undefined;
 }
 
 export interface UseNativeScrollResult<T extends HTMLElement> {
@@ -440,7 +440,7 @@ export function useNativeScroll<T extends HTMLElement = HTMLDivElement>(
     onEdgeClickRef.current = onEdgeClick;
     onScrollRef.current = onScroll;
     onInitRef.current = onInit;
-  });
+  }, [onEdgeClick, onScroll, onInit]);
 
   useEffect(() => {
     const host = elementRef.current;
@@ -456,7 +456,9 @@ export function useNativeScroll<T extends HTMLElement = HTMLDivElement>(
       : undefined;
     const initializeCallbacks = () => {
       initCleanupRef.current?.();
-      initCleanupRef.current = onInitRef.current?.(host);
+      const cleanup = onInitRef.current?.(host);
+      initCleanupRef.current =
+        typeof cleanup === "function" ? cleanup : undefined;
     };
     const handleScroll = () => {
       edgeFade?.update();

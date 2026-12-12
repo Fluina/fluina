@@ -57,8 +57,9 @@
   --color-middle: hsl(0, 0%, 50%);
 
   --font-global:
-    var(--font-dinish), "ResourceHanRoundedCN", "ResourceHanRoundedTW",
-    "ResourceHanRoundedHK", "ResourceHanRoundedJP", "ResourceHanRoundedKR",
+    var(--font-dinish), var(--font-resource-han-rounded-cn),
+    var(--font-resource-han-rounded-tw), var(--font-resource-han-rounded-hk),
+    var(--font-resource-han-rounded-jp), var(--font-resource-han-rounded-kr),
     system-ui;
 
   --transition-duration: 500ms;

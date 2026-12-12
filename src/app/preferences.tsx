@@ -7,10 +7,14 @@ const STORAGE_KEY = "fluina-preferences";
 
 export type EffectPreference = "system" | "on" | "off";
 
-interface Preferences {
+export interface EffectPreferences {
   transparency: EffectPreference;
   parallax: EffectPreference;
 }
+
+export type EffectPreferenceOverrides = Partial<EffectPreferences>;
+
+type Preferences = EffectPreferences;
 
 interface PreferencesContextValue extends Preferences {
   transparencyEnabled: boolean;
@@ -69,8 +73,10 @@ function normalizePreference(value: unknown): EffectPreference {
 
 export function PreferencesProvider({
   children,
+  overrides,
 }: {
   children: React.ReactNode;
+  overrides?: EffectPreferenceOverrides;
 }) {
   const [preferences, setPreferences] = useState(readStoredPreferences);
   const [systemEffects, setSystemEffects] = useState({
@@ -115,14 +121,15 @@ export function PreferencesProvider({
     localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
   }, [hasLoadedPreferences, preferences]);
 
+  const activePreferences = { ...preferences, ...overrides };
   const transparencyEnabled =
-    preferences.transparency === "system"
+    activePreferences.transparency === "system"
       ? systemEffects.transparency
-      : preferences.transparency === "on";
+      : activePreferences.transparency === "on";
   const parallaxEnabled =
-    preferences.parallax === "system"
+    activePreferences.parallax === "system"
       ? systemEffects.parallax
-      : preferences.parallax === "on";
+      : activePreferences.parallax === "on";
 
   useEffect(() => {
     document.documentElement.dataset.transparency = transparencyEnabled
@@ -137,7 +144,7 @@ export function PreferencesProvider({
   }
 
   const value = {
-    ...preferences,
+    ...activePreferences,
     transparencyEnabled,
     parallaxEnabled,
     setTransparency: (transparency: EffectPreference) =>
